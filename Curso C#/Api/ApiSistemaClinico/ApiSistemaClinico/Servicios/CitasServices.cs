@@ -1,6 +1,7 @@
 ﻿using ApiSistemaClinico.Data;
 using ApiSistemaClinico.DTOs;
 using ApiSistemaClinico.Interfaz;
+using ApiSistemaClinico.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace ApiSistemaClinico.Servicios
@@ -37,6 +38,27 @@ namespace ApiSistemaClinico.Servicios
             }
         }
 
+        public async Task<List<CitasDTOs>> getCitasMedicas()
+        {
+            var citas = await _context.Citas
+                 .Include(c => c.Doctores)
+                 .Include(c => c.Pacientes)
+                 .Where(c => c.Estado == "Pendiente")
+                 .Select(c => new CitasDTOs
+                 {
+                     IdCita = c.IdCita,
+                     IdPaciente = c.IdPaciente,
+                     IdDoctor = c.IdDoctor,
+                     FechaCita = c.FechaHoraCita.ToString("yyyy-MM-dd HH:mm"),
+                     Estado = c.Estado,
+                     MotivoConsulta = c.MotivoConsulta,
+                     Medico = c.Doctores.Nombre + " " + c.Doctores.ApellidoPaterno + " " + c.Doctores.ApellidoMaterno,
+                     Paciente = c.Pacientes.Nombre + " " + c.Pacientes.ApellidoPaterno + " " + c.Pacientes.ApellidoMaterno
+                 }).ToListAsync();
+
+            return citas;
+        }
+
         public async Task<List<CitasPendientesDTOs>> getTotalCitas()
         {
             try
@@ -59,6 +81,39 @@ namespace ApiSistemaClinico.Servicios
                 throw new Exception(ex.Message);
             }
 
+        }
+
+        public async Task<int> insertarCitas(CitasRegistrarDTOs cita)
+        {
+            string formatoHora = cita.FechaHoraCita.ToString("HH:mm:ss");
+            string[] Horacompleta = formatoHora.Split(':');
+            int hora = Convert.ToInt32(Horacompleta[0]); //0019
+
+            var citaexistente = _context.Citas
+                .Where(c => c.IdDoctor == cita.IdDoctor &&
+                 c.FechaHoraCita.Date == cita.FechaHoraCita.Date &&
+                 c.FechaHoraCita.Hour == hora).FirstOrDefault();
+            //c.FechaHoraCita.Hour   9   09
+
+
+            if (citaexistente == null)
+            {
+                Citas citanew = new Citas();
+                citanew.IdPaciente = cita.IdPaciente;
+                citanew.IdDoctor = cita.IdDoctor;
+                citanew.Estado = cita.Estado;
+                citanew.MotivoConsulta = cita.MotivoConsulta;
+                citanew.FechaHoraCita = cita.FechaHoraCita;
+
+                _context.Citas.Add(citanew);
+
+                await _context.SaveChangesAsync();
+
+                return citanew.IdCita;
+
+            }
+
+            return 0;
         }
     }
 }

@@ -13,7 +13,14 @@ import { ICitas } from '../../Models/Citas';
 
 @Component({
   selector: 'app-citas',
-  imports: [MatFormFieldModule, MatInputModule, MatTableModule, MatSortModule, MatPaginatorModule, MatIconModule, MatIconModule],
+  imports: [
+    MatFormFieldModule,
+    MatInputModule,
+    MatTableModule,
+    MatSortModule,
+    MatPaginatorModule,
+    MatIconModule,
+    MatIconModule],
   templateUrl: './citas.html',
   styleUrl: './citas.css',
 })
@@ -59,7 +66,7 @@ export class Citas implements OnInit {
     const dialogRef = this.dialog.open(CitaNuevaCita, {
       data: { tipo: 'Nueva Cita' },
       width: '450px',
-      height: '600px',
+      height: '650px',
       minWidth: '9%',
       minHeight: '70%',
       disableClose: true,

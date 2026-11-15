@@ -12,3 +12,10 @@
 .matfiel-with {
   width: 100%;
 }
+
+.toolbar-editar {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}

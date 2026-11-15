@@ -1,4 +1,5 @@
-﻿using ApiSistemaClinico.Interfaz;
+﻿using ApiSistemaClinico.DTOs;
+using ApiSistemaClinico.Interfaz;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ApiSistemaClinico.Controllers
@@ -27,5 +28,27 @@ namespace ApiSistemaClinico.Controllers
             var result = await _citas.getTotalCitas();
             return Ok(result);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> insertarCitas(CitasRegistrarDTOs cita)
+        {
+            int result = await _citas.insertarCitas(cita);
+
+            if(result == 0)
+            {
+                BadRequest("Error no se registro la Cita");
+
+            }
+
+            return Ok();
+        }
+
+        [HttpGet("citas-medicas")]
+        public async Task<IActionResult> getCitaMedicas()
+        {
+            var result = await _citas.getCitasMedicas();
+            return Ok(result);
+        }
+
     }
 }

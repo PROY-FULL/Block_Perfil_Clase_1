@@ -11,6 +11,32 @@
   },
   {
     "ContainingType": "ApiSistemaClinico.Controllers.CitasController",
+    "Method": "insertarCitas",
+    "RelativePath": "api/Citas",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "cita",
+        "Type": "ApiSistemaClinico.DTOs.CitasRegistrarDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiSistemaClinico.Controllers.CitasController",
+    "Method": "getCitaMedicas",
+    "RelativePath": "api/Citas/citas-medicas",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiSistemaClinico.Controllers.CitasController",
     "Method": "getTotalCitas",
     "RelativePath": "api/Citas/totalcitas",
     "HttpMethod": "GET",

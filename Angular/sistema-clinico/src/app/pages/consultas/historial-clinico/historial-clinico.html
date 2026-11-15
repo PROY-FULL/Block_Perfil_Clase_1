@@ -1,0 +1,244 @@
+<mat-toolbar class="toolbar-editar">
+  <button matIconButton class="favorite-icon" aria-label="Example icon-button with menu icon">
+    <mat-icon>medication</mat-icon>
+  </button>
+  <span>{{ titulo }}</span>
+  <span class="spacer"></span>
+  <button
+    matIconButton
+    class="example-icon favorite-icon"
+    aria-label="Example icon-button with heart icon"
+    (click)="closeDialog()"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="container pt-4">
+  <mat-accordion class="example-headers-align" multi>
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon class="icon-expansion">article_person</mat-icon> Datos Personales
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="row">
+        <div class="col-4">
+          <mat-form-field appearance="outline" class="form-fiel-width">
+            <mat-label>Nombre</mat-label>
+            <input matInput />
+          </mat-form-field>
+        </div>
+        <div class="col-4">
+          <mat-form-field appearance="outline" class="form-fiel-width">
+            <mat-label>Apellido Paterno</mat-label>
+            <input matInput />
+          </mat-form-field>
+        </div>
+        <div class="col-4">
+          <mat-form-field appearance="outline" class="form-fiel-width">
+            <mat-label>Apellido Materno</mat-label>
+            <input matInput />
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-4">
+          <mat-form-field appearance="outline" class="form-fiel-width">
+            <mat-label>Fecha de Nacimiento</mat-label>
+            <input matInput />
+          </mat-form-field>
+        </div>
+        <div class="col-4">
+          <mat-form-field appearance="outline" class="form-fiel-width">
+            <mat-label>Edad</mat-label>
+            <input matInput />
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-expansion-panel>
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title
+          ><mat-icon class="icon-expansion">contact_mail</mat-icon> Datos de la Consulta
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <div class="row">
+        <div class="col-12">
+          <mat-form-field class="form-fiel-width" appearance="outline">
+            <mat-label>Motivo de Consulta</mat-label>
+            <textarea matInput placeholder="Motivo de Consulta"></textarea>
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field class="form-fiel-width" appearance="outline">
+            <mat-label>Síntomas</mat-label>
+            <textarea matInput placeholder="Sintomas"></textarea>
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field class="form-fiel-width" appearance="outline">
+            <mat-label>Diagnóstico</mat-label>
+            <textarea matInput placeholder="Diagnóstico"></textarea>
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field class="form-fiel-width" appearance="outline">
+            <mat-label>Observaciones</mat-label>
+            <textarea matInput placeholder="Observaciones"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title
+          ><mat-icon class="icon-expansion">date_range</mat-icon> Receta Medica
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="row">
+        <div class="col-12">
+          <mat-form-field class="form-fiel-width" appearance="outline">
+            <mat-label>Instrucciones Generales</mat-label>
+            <textarea matInput placeholder="Instrucciones Generales"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-expansion-panel>
+    <form [formGroup]="medicamentosForms">
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title
+            ><mat-icon class="icon-expansion">date_range</mat-icon> Detalle Receta Médica
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row">
+          <div class="col-4">
+            <mat-form-field class="form-fiel-width" appearance="outline">
+              <mat-label>Nombre Medicamento</mat-label>
+              <input
+                matInput
+                placeholder="Nombre Medicamento"
+                formControlName="NombreMedicamento"
+              />
+            </mat-form-field>
+          </div>
+          <div class="col-4">
+            <mat-form-field class="form-fiel-width" appearance="outline">
+              <mat-label>Dosis</mat-label>
+              <input matInput placeholder="Dosis" formControlName="Dosis" />
+            </mat-form-field>
+          </div>
+          <div class="col-4">
+            <mat-form-field class="form-fiel-width" appearance="outline">
+              <mat-label>Frecuencia</mat-label>
+              <input matInput placeholder="Frecuencia" formControlName="Frecuencia" />
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <mat-form-field class="form-fiel-width" appearance="outline">
+              <mat-label>Indicaciones Especiales</mat-label>
+              <textarea
+                matInput
+                placeholder="Indicacioens Especiales"
+                formControlName="IndicacionesEspeciales"
+              ></textarea>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-4">
+            <button
+              mat-flat-button
+              color="primary"
+              class="form-fiel-width"
+              type="button"
+              (click)="agregarMedicamento()"
+            >
+              + Agregar Medicamento
+            </button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="mat-shadow-2">
+            <table mat-table [dataSource]="dataSource" matSort>
+              <ng-container matColumnDef="acciones" class="container-acciones">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Acciones</th>
+                <td mat-cell *matCellDef="let row">
+                  <button
+                    title="Eliminar"
+                    color="warn"
+                    mat-mini-fab
+                    type="button"
+                    (click)="eliminarMedicamento(row)"
+                  >
+                    <mat-icon class="icon_edit">delete</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
+
+              <!-- ID Column -->
+              <ng-container matColumnDef="nombreMedicamento" style="width: 10% !important">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 10% !important">
+                  Nombre Medicamento
+                </th>
+                <td mat-cell *matCellDef="let row">{{ row.NombreMedicamento }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="dosis" style="width: 30% !important">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 30% !important">
+                  Dosis
+                </th>
+                <td mat-cell *matCellDef="let row">{{ row.Dosis }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="frecuencia" style="width: 20% !important">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 20% !important">
+                  Frecuencia
+                </th>
+                <td mat-cell *matCellDef="let row">{{ row.Frecuencia }}</td>
+              </ng-container>
+              <!-- Progress Column -->
+              <ng-container matColumnDef="indicacionesEspeciales" style="width: 20% !important">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 20% !important">
+                  Indicaciones Especiales
+                </th>
+                <td mat-cell *matCellDef="let row">{{ row.IndicacionesEspeciales }}</td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+              <!-- Row shown when there is no matching data. -->
+              <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell" colspan="4">No data matching the filter</td>
+              </tr>
+            </table>
+
+            <mat-paginator
+              [pageSizeOptions]="[5, 10, 25, 100]"
+              aria-label="Select page of users"
+            ></mat-paginator>
+          </div>
+        </div>
+      </mat-expansion-panel>
+    </form>
+  </mat-accordion>
+  <div class="row pt-4 pb-4">
+    <div class="col-12">
+      <button
+        mat-flat-button
+        color="accent"
+        class="form-fiel-width"
+        type="button"
+        (click)="guardar()"
+      >
+        Guardar Consulta Completa
+      </button>
+    </div>
+  </div>
+</div>

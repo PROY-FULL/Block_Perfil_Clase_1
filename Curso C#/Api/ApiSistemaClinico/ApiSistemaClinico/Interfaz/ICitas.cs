@@ -6,5 +6,11 @@ namespace ApiSistemaClinico.Interfaz
     {
         Task<List<CitasDTOs>> getCitas();
         Task<List<CitasPendientesDTOs>> getTotalCitas();
+
+        Task<int> insertarCitas(CitasRegistrarDTOs cita);
+
+        Task<List<CitasDTOs>> getCitasMedicas();
+
+
     }
 }

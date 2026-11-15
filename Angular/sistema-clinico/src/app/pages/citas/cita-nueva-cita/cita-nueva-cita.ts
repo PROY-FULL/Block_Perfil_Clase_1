@@ -87,9 +87,6 @@ export class CitaNuevaCita {
 
         this.totalPorFecha.set(mapaTotales);
 
-        console.log(mapaTotales);
-
-
       },
       error: (error: any) => {
         console.error('Error al consumir la API', error);
@@ -203,6 +200,49 @@ export class CitaNuevaCita {
   };
 
   guardar() {
+    console.log(this.citasForms.value);
+    const valores = this.citasForms.value;
+
+    const fechaObj = valores.FechaHoraCita;
+    const hora = valores.HoraCita;
+
+    let fechaHoraFinal = null;
+
+    if (fechaObj) {
+      const date = new Date(fechaObj);
+
+      if (!isNaN(date.getTime())) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');//      01 02 03 04 05 06 07 08 09 10
+        const day = String(date.getDate()).padStart(2, '0');
+
+        const horaFinal = hora ? hora : '00:00'; //Operador Ternario
+
+        fechaHoraFinal = `${year}-${month}-${day}T${horaFinal}:00`;
+
+      }
+
+    }
+
+    const formsMejorado = {
+      ...valores,
+      FechaHoraCita: fechaHoraFinal
+    };
+
+    //Eliminamos el campo de hora suelto para que no viaje a la API
+
+    delete formsMejorado.HoraCita;
+
+    this.apiService.post('/Citas', formsMejorado).subscribe({
+      next: (res) => {
+        console.log('La cita fue registrada correctamente');
+        this.closeDialog();
+      }, error: (err) => {
+        console.error('Error al guardar  la cita', err);
+      }
+    });
+
+
 
   }
 

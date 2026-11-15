@@ -1,0 +1,33 @@
+.toolbar-editar {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.favorite-icon {
+  background-color: transparent !important;
+  border: none;
+}
+
+.example-action-buttons {
+  padding-bottom: 20px;
+}
+
+.example-headers-align .mat-expansion-panel-header-description {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.example-headers-align .mat-mdc-form-field + .mat-mdc-form-field {
+  margin-left: 8px;
+}
+
+.icon-expansion {
+  color: blue !important;
+  font-size: 20px;
+}
+
+.form-fiel-width {
+  width: 100%;
+}
