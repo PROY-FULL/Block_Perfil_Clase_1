@@ -15,6 +15,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ICitas } from '../../../Models/Citas';
 import { DetalleMedicamento } from '../../../Models/DetalleMedicamento';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FOCUS_TRAP_INERT_STRATEGY } from '@angular/cdk/a11y';
 
 @Component({
   selector: 'app-historial-clinico',
@@ -38,6 +39,7 @@ export class HistorialClinico {
   displayedColumns: string[] = ['nombreMedicamento', 'dosis', 'frecuencia', 'indicacionesEspeciales', 'acciones'];
   dataSource: MatTableDataSource<DetalleMedicamento> = new MatTableDataSource()
   medicamentosForms: FormGroup;
+  consultaForms: FormGroup;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -45,6 +47,18 @@ export class HistorialClinico {
   constructor(@Inject(MAT_DIALOG_DATA) private data: any, private fb: FormBuilder,
     private dialog: MatDialogRef<HistorialClinico>
     , private apiService: ApiServices) {
+
+    console.log(data)
+    this.consultaForms = this.fb.group({
+      IdCita: [0],
+      IdPaciente: [0],
+      IdDoctor: [0],
+      Sintomas: [''],
+      MotivoConsulta: [''],
+      Diagnostico: [''],
+      Observaciones: [''],
+      InstruccionesGenerales: ['']
+    });
 
     this.medicamentosForms = this.fb.group({
       NombreMedicamento: ['', Validators.required],
@@ -56,7 +70,7 @@ export class HistorialClinico {
   }
 
   agregarMedicamento() {
-    console.log(this.medicamentosForms.value)
+
     if (this.medicamentosForms.invalid) {
       this.medicamentosForms.markAsTouched();
       return;
@@ -66,13 +80,54 @@ export class HistorialClinico {
 
     this.dataSource.data = [...this.dataSource.data, nuevomedicamento];
 
+    this.medicamentosForms.reset();
+
+
   }
 
   eliminarMedicamento(index: number) {
+    const datosActuales = [...this.dataSource.data];
+    datosActuales.splice(index, 1); // (inicio,catidad)
+
+    this.dataSource.data = datosActuales;
 
   }
 
   guardar() {
+    if (this.consultaForms.invalid) {
+      this.consultaForms.markAllAsTouched();
+      alert('Por favor complete los datos obligatiorios del paciente y la consulta');
+      return;
+    }
+
+    if (this.dataSource.data.length === 0) {
+      alert('Debe agregar al menos un medicamento a la receta.');
+      return;
+    }
+
+    this.consultaForms.patchValue({
+      IdPaciente: this.data.result.idPaciente,
+      IdCita: this.data.result.idCita,
+      IdDoctor: this.data.result.idDoctor
+    });
+
+
+    const datosConsulta = {
+      ...this.consultaForms.value,
+      Detalles: this.dataSource.data
+    };
+
+
+    this.apiService.post('/Consulta', datosConsulta).subscribe({
+      next: (res) => {
+        console.log('Registro exitoso');
+        this.closeDialog();
+      }, error: (error) => {
+        console.error('Error al guardar la consulta');
+      }
+    })
+
+
 
   }
   closeDialog() {

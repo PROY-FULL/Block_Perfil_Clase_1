@@ -33,6 +33,8 @@ builder.Services.AddScoped<IEspecialidades, ServicesEspecialidades>();
 builder.Services.AddScoped<IDoctores, ServicesDoctores>();
 builder.Services.AddScoped<IPacientes, ServicesPacientes>();
 builder.Services.AddScoped<ICitas, CitasServices>();
+builder.Services.AddScoped<IConsulta, ConsultaServices>();
+
 
 var app = builder.Build();
 

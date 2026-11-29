@@ -57,56 +57,73 @@
         </div>
       </div>
     </mat-expansion-panel>
-    <mat-expansion-panel [expanded]="true">
-      <mat-expansion-panel-header>
-        <mat-panel-title
-          ><mat-icon class="icon-expansion">contact_mail</mat-icon> Datos de la Consulta
-        </mat-panel-title>
-      </mat-expansion-panel-header>
+    <!--FORMULARIO DE DATOS DE LA CONSULTA-->
+    <form [formGroup]="consultaForms">
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title
+            ><mat-icon class="icon-expansion">contact_mail</mat-icon> Datos de la Consulta
+          </mat-panel-title>
+        </mat-expansion-panel-header>
 
-      <div class="row">
-        <div class="col-12">
-          <mat-form-field class="form-fiel-width" appearance="outline">
-            <mat-label>Motivo de Consulta</mat-label>
-            <textarea matInput placeholder="Motivo de Consulta"></textarea>
-          </mat-form-field>
+        <div class="row">
+          <div class="col-12">
+            <mat-form-field class="form-fiel-width" appearance="outline">
+              <mat-label>Motivo de Consulta</mat-label>
+              <textarea
+                matInput
+                placeholder="Motivo de Consulta"
+                formControlName="MotivoConsulta"
+              ></textarea>
+            </mat-form-field>
+          </div>
+          <div class="col-12">
+            <mat-form-field class="form-fiel-width" appearance="outline">
+              <mat-label>Síntomas</mat-label>
+              <textarea matInput placeholder="Sintomas" formControlName="Sintomas"></textarea>
+            </mat-form-field>
+          </div>
+          <div class="col-12">
+            <mat-form-field class="form-fiel-width" appearance="outline">
+              <mat-label>Diagnóstico</mat-label>
+              <textarea matInput placeholder="Diagnóstico" formControlName="Diagnostico"></textarea>
+            </mat-form-field>
+          </div>
+          <div class="col-12">
+            <mat-form-field class="form-fiel-width" appearance="outline">
+              <mat-label>Observaciones</mat-label>
+              <textarea
+                matInput
+                placeholder="Observaciones"
+                formControlName="Observaciones"
+              ></textarea>
+            </mat-form-field>
+          </div>
         </div>
-        <div class="col-12">
-          <mat-form-field class="form-fiel-width" appearance="outline">
-            <mat-label>Síntomas</mat-label>
-            <textarea matInput placeholder="Sintomas"></textarea>
-          </mat-form-field>
-        </div>
-        <div class="col-12">
-          <mat-form-field class="form-fiel-width" appearance="outline">
-            <mat-label>Diagnóstico</mat-label>
-            <textarea matInput placeholder="Diagnóstico"></textarea>
-          </mat-form-field>
-        </div>
-        <div class="col-12">
-          <mat-form-field class="form-fiel-width" appearance="outline">
-            <mat-label>Observaciones</mat-label>
-            <textarea matInput placeholder="Observaciones"></textarea>
-          </mat-form-field>
-        </div>
-      </div>
-    </mat-expansion-panel>
+      </mat-expansion-panel>
 
-    <mat-expansion-panel [expanded]="true">
-      <mat-expansion-panel-header>
-        <mat-panel-title
-          ><mat-icon class="icon-expansion">date_range</mat-icon> Receta Medica
-        </mat-panel-title>
-      </mat-expansion-panel-header>
-      <div class="row">
-        <div class="col-12">
-          <mat-form-field class="form-fiel-width" appearance="outline">
-            <mat-label>Instrucciones Generales</mat-label>
-            <textarea matInput placeholder="Instrucciones Generales"></textarea>
-          </mat-form-field>
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title
+            ><mat-icon class="icon-expansion">date_range</mat-icon> Receta Medica
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row">
+          <div class="col-12">
+            <mat-form-field class="form-fiel-width" appearance="outline">
+              <mat-label>Instrucciones Generales</mat-label>
+              <textarea
+                matInput
+                placeholder="Instrucciones Generales"
+                formControlName="InstruccionesGenerales"
+              ></textarea>
+            </mat-form-field>
+          </div>
         </div>
-      </div>
-    </mat-expansion-panel>
+      </mat-expansion-panel>
+    </form>
+
+    <!--FORMULARIO DE DETALLES DEL MEDICAMENTO-->
     <form [formGroup]="medicamentosForms">
       <mat-expansion-panel [expanded]="true">
         <mat-expansion-panel-header>

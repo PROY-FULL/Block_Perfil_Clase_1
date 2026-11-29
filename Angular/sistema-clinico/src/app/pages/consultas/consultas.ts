@@ -60,7 +60,7 @@ export class Consultas {
 
   openDialog(element: any) {
     const dialogRef = this.dialog.open(HistorialClinico, {
-      data: { retult: element },
+      data: { result: element },
       width: '50%',
       height: '85%',
       minWidth: '90%',

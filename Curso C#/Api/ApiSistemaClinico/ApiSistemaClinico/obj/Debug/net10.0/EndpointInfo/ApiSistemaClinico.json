@@ -79,6 +79,38 @@
         }
       }
     },
+    "/api/Consulta": {
+      "post": {
+        "tags": [
+          "Consulta"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultaDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultaDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultaDTOs"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Doctores": {
       "get": {
         "tags": [
@@ -440,6 +472,73 @@
           }
         }
       },
+      "ConsultaDTOs": {
+        "type": "object",
+        "properties": {
+          "idCita": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "idPaciente": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "idDoctor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "sintomas": {
+            "type": "string"
+          },
+          "motivoConsulta": {
+            "type": "string"
+          },
+          "diagnostico": {
+            "type": "string"
+          },
+          "observaciones": {
+            "type": "string"
+          },
+          "instruccionesGenerales": {
+            "type": "string"
+          },
+          "detalles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DetalleRecetaDTOs"
+            }
+          }
+        }
+      },
+      "DetalleRecetaDTOs": {
+        "type": "object",
+        "properties": {
+          "nombreMedicamento": {
+            "type": "string"
+          },
+          "dosis": {
+            "type": "string"
+          },
+          "frecuencia": {
+            "type": "string"
+          },
+          "indicacionesEspeciales": {
+            "type": "string"
+          }
+        }
+      },
       "Doctores": {
         "type": "object",
         "properties": {
@@ -583,6 +682,9 @@
   "tags": [
     {
       "name": "Citas"
+    },
+    {
+      "name": "Consulta"
     },
     {
       "name": "Doctores"

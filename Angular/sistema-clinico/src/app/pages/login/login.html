@@ -1,0 +1,59 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px; border-radius: 15px">
+    <div class="card-body">
+      <h3 class="text-center mb-4 fw-bold">Iniciar Sesión</h3>
+
+      <form [formGroup]="loginForm" (ngSubmit)="Login()">
+        <!-- Campo Email -->
+        <div class="mb-3">
+          <label for="email" class="form-label">Correo Electrónico</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            formControlName="email"
+            autocomplete="username"
+            placeholder="ejemplo@correo.com"
+          />
+        </div>
+
+        <!-- Campo Contraseña -->
+        <div class="mb-3">
+          <label for="password" class="form-label">Contraseña</label>
+          <input
+            type="password"
+            class="form-control"
+            formControlName="password"
+            id="password"
+            autocomplete="current-password"
+            placeholder="********"
+          />
+        </div>
+
+        <!-- Checkbox Recordarme -->
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="remember" />
+          <label class="form-check-label" for="remember">Recordarme</label>
+        </div>
+
+        <!-- Botón de Acción -->
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-primary btn-lg">Entrar</button>
+          <button type="button" mat-flat-button>Recuperar password</button>
+        </div>
+
+        <p class="text-center mt-3 small">
+          <mat-icon
+            aria-hidden="false"
+            aria-label="Eliminar"
+            color="warn"
+            fontIcon="delete"
+          ></mat-icon>
+
+          ¿No tienes cuenta?
+          <a href="" class="text-decoration-none">Regístrate aquí</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
