@@ -17,11 +17,12 @@ export class Authservice {
   login(credentials: { email: string; password: string }) {
     console.log(credentials);
     return this.http
-      .post<LoginResponse>(`${this.apiUrl}/Login/login`, credentials)
+      .post(`${this.apiUrl}/Login/login`, credentials, { responseType: 'text' })
       .pipe(
-        tap((response) => {
-          if (response.token) {
-            localStorage.setItem('token', response.token);
+        tap((token: string) => {
+          console.log(token)
+          if (token) {
+            localStorage.setItem('token', token);
           }
         })
       );

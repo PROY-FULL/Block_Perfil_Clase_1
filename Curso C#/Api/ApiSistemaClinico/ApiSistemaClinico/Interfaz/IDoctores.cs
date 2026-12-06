@@ -7,7 +7,7 @@ namespace ApiSistemaClinico.Interfaz
     {
         Task<List<DoctoresDTOs>> getDoctores();
         Task<DoctoresDTOs> getDoctorId(int IdDoctor);
-        Task<int> insertDoctores(Doctores dataDoctor);
+        Task<int> insertDoctores(Doctores dataDoctor,int idUsuario);
 
         Task<int> updateDoctores(int IdDoctor, Doctores dataDoctor);
 

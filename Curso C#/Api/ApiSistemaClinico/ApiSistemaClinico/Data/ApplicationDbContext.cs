@@ -19,6 +19,7 @@ namespace ApiSistemaClinico.Data
         public DbSet<DetalleRecetas> DetalleRecetas { get; set; }
         public DbSet<Recetas> Recetas{ get; set; }
 
+        public DbSet<Usuarios> Usuarios { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -68,7 +68,7 @@ namespace ApiSistemaClinico.Servicios
             }
         }
 
-        public async Task<int> insertDoctores(Doctores dataDoctor)
+        public async Task<int> insertDoctores(Doctores dataDoctor,int idUsuario)
         {
             try
             {
@@ -82,6 +82,7 @@ namespace ApiSistemaClinico.Servicios
 
                 if (doctor_existe == null)
                 {
+                    dataDoctor.IdUsuario = idUsuario;
                     _context.Doctores.Add(dataDoctor);
                     await _context.SaveChangesAsync();
 

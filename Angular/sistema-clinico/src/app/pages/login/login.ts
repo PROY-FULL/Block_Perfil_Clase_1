@@ -28,6 +28,7 @@ export class Login {
     password: ['', [Validators.required, Validators.minLength(6)]]
   });
 
+
   Login(): void {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -36,7 +37,8 @@ export class Login {
     }
 
     this.authService.login(this.loginForm.value).subscribe({
-      next: () => {
+      next: (token: string) => {
+        console.log(token)
         this.router.navigate(['/home']);
       },
       error: (err) => {

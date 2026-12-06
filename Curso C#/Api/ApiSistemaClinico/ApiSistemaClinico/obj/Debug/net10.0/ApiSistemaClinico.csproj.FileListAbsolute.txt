@@ -8,6 +8,8 @@ C:\Users\fabit\Desktop\CURSO_FULLSTACK\CLASE_1\Curso C#\Api\ApiSistemaClinico\Ap
 C:\Users\fabit\Desktop\CURSO_FULLSTACK\CLASE_1\Curso C#\Api\ApiSistemaClinico\ApiSistemaClinico\bin\Debug\net10.0\ApiSistemaClinico.pdb
 C:\Users\fabit\Desktop\CURSO_FULLSTACK\CLASE_1\Curso C#\Api\ApiSistemaClinico\ApiSistemaClinico\bin\Debug\net10.0\Azure.Core.dll
 C:\Users\fabit\Desktop\CURSO_FULLSTACK\CLASE_1\Curso C#\Api\ApiSistemaClinico\ApiSistemaClinico\bin\Debug\net10.0\Azure.Identity.dll
+C:\Users\fabit\Desktop\CURSO_FULLSTACK\CLASE_1\Curso C#\Api\ApiSistemaClinico\ApiSistemaClinico\bin\Debug\net10.0\Microsoft.AspNet.Identity.Core.dll
+C:\Users\fabit\Desktop\CURSO_FULLSTACK\CLASE_1\Curso C#\Api\ApiSistemaClinico\ApiSistemaClinico\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 C:\Users\fabit\Desktop\CURSO_FULLSTACK\CLASE_1\Curso C#\Api\ApiSistemaClinico\ApiSistemaClinico\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
 C:\Users\fabit\Desktop\CURSO_FULLSTACK\CLASE_1\Curso C#\Api\ApiSistemaClinico\ApiSistemaClinico\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Users\fabit\Desktop\CURSO_FULLSTACK\CLASE_1\Curso C#\Api\ApiSistemaClinico\ApiSistemaClinico\bin\Debug\net10.0\Microsoft.Data.SqlClient.dll

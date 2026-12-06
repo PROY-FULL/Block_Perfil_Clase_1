@@ -25,7 +25,7 @@ export class NuevoEditarDoctores {
 
     this.doctorForm = this.fb.group({
       IdDoctor: [0],
-      IdUsuario: [1],
+      IdUsuario: [0],
       IdEspecialidad: [1],
       Nombre: ['', [Validators.required]],
       ApellidoPaterno: ['', [Validators.required]],

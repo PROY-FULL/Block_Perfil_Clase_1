@@ -1,9 +1,11 @@
 ﻿using ApiSistemaClinico.DTOs;
 using ApiSistemaClinico.Interfaz;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ApiSistemaClinico.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[Controller]")]
     public class CitasController:ControllerBase
@@ -18,6 +20,7 @@ namespace ApiSistemaClinico.Controllers
         [HttpGet]
         public async Task<IActionResult> getCitas()
         {
+            var idUsuario = User.FindFirst("IdUsuario")?.Value;
             var result = await _citas.getCitas();
             return Ok(result);
         }

@@ -1,8 +1,10 @@
 ﻿using ApiSistemaClinico.Interfaz;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ApiSistemaClinico.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class EspecialidadesController:ControllerBase

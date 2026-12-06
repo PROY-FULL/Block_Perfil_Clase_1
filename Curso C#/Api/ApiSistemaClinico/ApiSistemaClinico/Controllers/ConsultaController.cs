@@ -1,9 +1,11 @@
 ﻿using ApiSistemaClinico.DTOs;
 using ApiSistemaClinico.Interfaz;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ApiSistemaClinico.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[Controller]")]
     public class ConsultaController:ControllerBase

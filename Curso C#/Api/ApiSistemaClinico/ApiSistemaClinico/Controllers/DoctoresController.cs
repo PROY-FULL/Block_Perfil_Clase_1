@@ -2,11 +2,13 @@
 using ApiSistemaClinico.DTOs;
 using ApiSistemaClinico.Interfaz;
 using ApiSistemaClinico.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace ApiSistemaClinico.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class DoctoresController : ControllerBase
@@ -42,7 +44,12 @@ namespace ApiSistemaClinico.Controllers
         [HttpPost]
         public async Task<IActionResult> insertDoctores(Doctores dataDoctor)
         {
-           int result = await _doctores.insertDoctores(dataDoctor);
+            var idUsuario = User.FindFirst("IdUsuario")?.Value;
+
+            if (string.IsNullOrWhiteSpace(idUsuario))
+                return Unauthorized("Usuario no valido");
+
+            int result = await _doctores.insertDoctores(dataDoctor,Convert.ToInt32(idUsuario));
                 
             if (result == 0)
                 return BadRequest("El Doctor ya esta registrado");

@@ -13,5 +13,7 @@ import { Navbar } from "./shared/navbar/navbar";
 export class App {
   protected readonly title = signal('sistema-clinico');
 
-  constructor(public router: Router) { }
+  constructor(public router: Router) {
+    console.log(router)
+  }
 }
